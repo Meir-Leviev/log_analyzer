@@ -9,3 +9,7 @@ def load_csv(path) -> list:
 def get_external_ip(logs) -> list:
     external_ip = [log[1] for log in logs if not log[1].startswith("192.168") and not log[1].startswith("10.")]
     return external_ip
+
+def get_sensitive_port(logs) -> list:
+    sensitive_ports = [log[3] for log in logs if log[3] in ["22", "23", "3389"]]
+    return sensitive_ports
