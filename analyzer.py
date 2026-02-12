@@ -16,3 +16,7 @@ def cnt_requests(logs):
         else:
             requests[s_ip] = 1
     return requests
+
+def get_ports(logs):
+    ports = {log[3] : log[4] for log in logs}
+    return ports
