@@ -20,3 +20,7 @@ def cnt_requests(logs):
 def get_ports(logs):
     ports = {log[3] : log[4] for log in logs}
     return ports
+
+def night_activity(logs):
+    night_logs = [log for log in logs if int(log[0][11:13]) < 6 ]
+    return night_logs
