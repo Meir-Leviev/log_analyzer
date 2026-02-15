@@ -9,4 +9,3 @@ def load_csv(path) -> list:
 
 
 
-

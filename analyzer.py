@@ -18,3 +18,11 @@ def cnt_requests(logs):
 def night_activity(logs):
     night_logs = [log[1] for log in logs if int(log[0][11:13]) < 6 ]
     return night_logs
+
+def filter_high_risk_ips(sus_dict):
+    my_dict = sus_dict.copy()
+    for key in sus_dict:
+        inner = my_dict[key]
+        if len(inner) < 2:
+            del my_dict[key]
+    return my_dict
